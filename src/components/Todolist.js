@@ -31,14 +31,14 @@ import { v4 as uuidv4 } from 'uuid';
 export default function Todolist() {
   const { todos, setTodos } = useContext(TodosContext);
   const [titleInput, setTitleInput] = useState('');
-  const [displayedTodosType,setDisplayedTodosType]=useState("all")
+  const [displayedTodosType, setDisplayedTodosType] = useState("all")
   function handleAddClick() {
     //create new todo
     const newTodo = {
       id: uuidv4(),
-    title:titleInput,
-    details: "",
-    isCompleted:false,
+      title: titleInput,
+      details: "",
+      isCompleted: false,
     }
     //add the new todo
     const updatedTodos = [...todos, newTodo];
@@ -60,75 +60,76 @@ export default function Todolist() {
   let todosToBeRendered = todos;
   if (displayedTodosType === "completed") { todosToBeRendered = completedTodos; }
   else if (displayedTodosType === "nonCompleted") { todosToBeRendered = nonCompletedTodos; }
-  else{ todosToBeRendered = todos}
+  else { todosToBeRendered = todos }
   const todosjsx = todosToBeRendered.map((todo) => {
-    return <Todo key={todo.id} todo={todo}  />;
+    return <Todo key={todo.id} todo={todo} />;
   })
   useEffect(() => {
-    const storageTodos = JSON.parse(localStorage.getItem("todos"));
+    const storageTodos = JSON.parse(localStorage.getItem("todos")) ?? [];
     setTodos(storageTodos)
   }, []);
   function changeDisplayedTodosType(e) {
     setDisplayedTodosType(e.target.value)
-  }
-  return (
+  
+    return (
     
-  <Container maxWidth="sm">
-      <Card sx={{ minWidth: 275, textAlign: 'center', m: 1 }}
-            style={{ maxHeight: "80vh",overflow:"scroll"}} >
-      <CardContent>
+      <Container maxWidth="sm">
+        <Card sx={{ minWidth: 275, textAlign: 'center', m: 1 }}
+          style={{ maxHeight: "80vh", overflow: "scroll" }} >
+          <CardContent>
         
-        <Typography variant="h2" style={{fontWeight:'700' }}>
-          مهامي
-          </Typography>
+            <Typography variant="h2" style={{ fontWeight: '700' }}>
+              مهامي
+            </Typography>
           
-        <Divider />
-          {/*====Filter Buttons====*/}
-        <ToggleButtonGroup
-          style={{direction:'ltr',marginTop:'30px',}}
-          value={displayedTodosType}
-          exclusive
-          onChange={changeDisplayedTodosType}
-            aria-label="text alignment"
-            color='primary'
-        >
-          <ToggleButton value="nonCompleted" >غير منجز</ToggleButton>
-          <ToggleButton value="completed" >منجز</ToggleButton>
-          <ToggleButton value="all" >الكل</ToggleButton>
-        </ToggleButtonGroup>
-          {/*====/Filter Buttons\==== */}
+            <Divider />
+            {/*====Filter Buttons====*/}
+            <ToggleButtonGroup
+              style={{ direction: 'ltr', marginTop: '30px', }}
+              value={displayedTodosType}
+              exclusive
+              onChange={changeDisplayedTodosType}
+              aria-label="text alignment"
+              color='primary'
+            >
+              <ToggleButton value="nonCompleted" >غير منجز</ToggleButton>
+              <ToggleButton value="completed" >منجز</ToggleButton>
+              <ToggleButton value="all" >الكل</ToggleButton>
+            </ToggleButtonGroup>
+            {/*====/Filter Buttons\==== */}
 
-          {/*====ALL TODOS ====*/}
-          {todosjsx}        
-          {/*====/ALL TODOS\====*/}
-          {/*====INPUT + DDBUTTON====*/}
-          <Grid container spacing={1} style={{marginTop:'5px'}}>
-            <Grid size={8}>
-              <TextField
-                id="outlined-basic"
-                label="عنوان المهمة"
-                variant="outlined"
-                style={{ width: '100%' }}
-                value={titleInput}
-                onChange={(e) => {
-                  setTitleInput(e.target.value);
-                }}/>
-             </Grid>
-            <Grid size={4}>
-              <Button
-                variant="contained"
-                style={{ width: '100%', height: '100%' }}
-                onClick={() => { handleAddClick(); }}
-                disabled={titleInput.length<=0}
-              >إضافة</Button>
-             </Grid>
-          </Grid>
-          {/*====/INPUT + DDBUTTON\====*/}
+            {/*====ALL TODOS ====*/}
+            {todosjsx}
+            {/*====/ALL TODOS\====*/}
+            {/*====INPUT + DDBUTTON====*/}
+            <Grid container spacing={1} style={{ marginTop: '5px' }}>
+              <Grid size={8}>
+                <TextField
+                  id="outlined-basic"
+                  label="عنوان المهمة"
+                  variant="outlined"
+                  style={{ width: '100%' }}
+                  value={titleInput}
+                  onChange={(e) => {
+                    setTitleInput(e.target.value);
+                  }} />
+              </Grid>
+              <Grid size={4}>
+                <Button
+                  variant="contained"
+                  style={{ width: '100%', height: '100%' }}
+                  onClick={() => { handleAddClick(); }}
+                  disabled={titleInput.length <= 0}
+                >إضافة</Button>
+              </Grid>
+            </Grid>
+            {/*====/INPUT + DDBUTTON\====*/}
 
-      </CardContent>
+          </CardContent>
      
-    </Card>
+        </Card>
       </Container>
     
-  );
+    );
+  }
 }
